@@ -1,0 +1,9 @@
+Flask
+scikit-learn>=1.2
+pandas
+numpy
+joblib
+cryptography
+dnspython
+python-whois
+pytest

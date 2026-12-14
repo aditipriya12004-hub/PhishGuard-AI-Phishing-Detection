@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d15">
+  <meta name="description" content="Review saved PhishGuard website scans.">
+  <title>PhishGuard · Scan History</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <div class="app-frame">
+    <aside class="sidebar" aria-label="Application navigation">
+      <a class="brand" href="{{ url_for('pages.dashboard') }}" aria-label="PhishGuard home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 3 27 7v8c0 7-4.7 11.6-11 14C9.7 26.6 5 22 5 15V7l11-4Z" stroke="currentColor" stroke-width="2"/><path d="m11 16 3.2 3.2L21.5 12" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span><strong>PhishGuard</strong><small>Website intelligence</small></span>
+      </a>
+
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="side-nav">
+        <a class="nav-item" href="{{ url_for('pages.dashboard') }}#overview"><span class="nav-icon">⌂</span>Overview</a>
+        <a class="nav-item" href="{{ url_for('pages.dashboard') }}#analyze"><span class="nav-icon">⌕</span>URL analysis</a>
+        <a class="nav-item active" href="{{ url_for('pages.history') }}" aria-current="page"><span class="nav-icon">◷</span>Scan history</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="model-status-card">
+          <span class="status-indicator" aria-hidden="true"></span>
+          <div><strong>Scan history</strong><small>Records load from the existing database</small></div>
+        </div>
+        <p class="sidebar-note">Predictions are decision support. Review the available evidence before acting.</p>
+      </div>
+    </aside>
+
+    <main class="main-content history-page" id="history-view">
+      <header class="topbar">
+        <div class="breadcrumb">Security workspace <span>/</span> Scan history</div>
+        <a class="back-link" href="{{ url_for('pages.dashboard') }}"><span aria-hidden="true">←</span> Back to overview</a>
+      </header>
+
+      <div class="content-wrap">
+        <section class="welcome-row history-welcome">
+          <div>
+            <p class="eyebrow">PERSISTED ACTIVITY</p>
+            <h1>Scan history</h1>
+            <p class="lede">Review recent URL scans saved by this PhishGuard instance.</p>
+          </div>
+          <button id="history-refresh" class="primary-refresh" type="button"><span aria-hidden="true">↻</span> Refresh history</button>
+        </section>
+
+        <section class="history-summary-row" aria-live="polite">
+          <div class="history-summary-card"><span class="summary-mark">◷</span><div><strong id="history-summary">Loading saved scans…</strong><small id="history-updated">Reading the local scan database</small></div></div>
+          <span id="history-state" class="history-state">Loading</span>
+        </section>
+
+        <div id="history-error" class="notice" role="alert" hidden></div>
+
+        <section id="history-loading" class="panel history-message" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span><strong>Loading saved scans</strong><p>Reading the latest records from the scan history API.</p>
+        </section>
+
+        <section id="history-empty" class="panel history-message history-empty-view" hidden>
+          <span class="empty-icon" aria-hidden="true">◌</span><strong>No saved scans yet</strong>
+          <p>Scans will appear here after you analyze a URL.</p>
+          <a class="primary-link" href="{{ url_for('pages.dashboard') }}#analyze">Analyze a URL</a>
+        </section>
+
+        <section id="history-table-panel" class="panel history-table-panel" hidden aria-labelledby="history-table-heading">
+          <div class="panel-heading compact-heading history-table-heading">
+            <div><p class="eyebrow">LATEST DATABASE RECORDS</p><h2 id="history-table-heading">Saved scans</h2></div>
+            <span id="history-range" class="period-chip">Recent activity</span>
+          </div>
+          <div class="table-scroll">
+            <table class="history-table history-full-table">
+              <thead><tr><th>Website URL</th><th>Classification</th><th>Risk</th><th>HTTPS</th><th>Scanned at</th></tr></thead>
+              <tbody id="history-rows"></tbody>
+            </table>
+          </div>
+          <p class="history-footnote">Unavailable risk values remain blank; no scores are inferred.</p>
+        </section>
+
+        <footer class="page-footer"><span>PhishGuard · Saved scan history</span><span>History is read from the existing SQLite database.</span></footer>
+      </div>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/history.js') }}" defer></script>
+</body>
+</html>

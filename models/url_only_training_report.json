@@ -1,0 +1,97 @@
+{
+  "model_family": "url_only",
+  "feature_schema": [
+    "total_url_length",
+    "domain_length",
+    "number_of_dots",
+    "number_of_hyphens",
+    "number_of_subdomains",
+    "has_subdomains",
+    "uses_ip_address",
+    "suspicious_keyword_count",
+    "has_at_symbol",
+    "uses_url_shortener",
+    "special_character_count",
+    "uses_https"
+  ],
+  "dataset": {
+    "source": "data/raw/labeled_urls.csv",
+    "sources": null,
+    "rows_used": 115216,
+    "phishing_rows": 16575,
+    "legitimate_rows": 98641,
+    "invalid_urls_excluded": 15,
+    "raw_url_features_used": true,
+    "precomputed_feature_columns_used": [],
+    "domain_groups": 71749,
+    "grouping_strategy": "registrable_domain_approximation",
+    "url_only_features_present": [
+      "total_url_length",
+      "domain_length",
+      "number_of_dots",
+      "number_of_hyphens",
+      "number_of_subdomains",
+      "has_subdomains",
+      "uses_ip_address",
+      "suspicious_keyword_count",
+      "has_at_symbol",
+      "uses_url_shortener",
+      "special_character_count",
+      "uses_https"
+    ],
+    "url_only_features_all_missing": []
+  },
+  "split": {
+    "strategy": "registrable-domain-grouped holdout",
+    "domain_separation_available": true,
+    "train_rows": 92686,
+    "test_rows": 22530,
+    "domain_groups_in_test": 14350,
+    "requested_test_size": 0.2,
+    "random_state": 42
+  },
+  "models": {
+    "random_forest": {
+      "accuracy": 0.893519751442521,
+      "precision": 0.5935513169845595,
+      "recall": 0.8110456096804219,
+      "f1_score": 0.6854595515930247,
+      "confusion_matrix_labels": [
+        "legitimate",
+        "phishing"
+      ],
+      "confusion_matrix": [
+        [
+          17517,
+          1790
+        ],
+        [
+          609,
+          2614
+        ]
+      ],
+      "roc_auc": 0.9475716448023614
+    },
+    "svm": {
+      "accuracy": 0.8937416777629827,
+      "precision": 0.5810361681329423,
+      "recall": 0.9221222463543283,
+      "f1_score": 0.7128807867594147,
+      "confusion_matrix_labels": [
+        "legitimate",
+        "phishing"
+      ],
+      "confusion_matrix": [
+        [
+          17164,
+          2143
+        ],
+        [
+          251,
+          2972
+        ]
+      ],
+      "roc_auc": 0.9468195130042829
+    }
+  }
+}

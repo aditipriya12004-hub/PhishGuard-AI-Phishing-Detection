@@ -1,0 +1,58 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+instance/
+*.sqlite3
+*.db
+models/*
+!models/.gitkeep
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Python environment and cache
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local database
+instance/
+*.sqlite3
+*.db
+
+# Model artifacts
+models/*
+!models/.gitkeep
+
+# Dataset files
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Keep the SVM model and training report
+!models/url_only_svm.joblib
+!models/url_only_training_report.json
+
+# Exclude large Random Forest model
+models/url_only_random_forest.joblib
+
+# Exclude local environment
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+data/.DS_Store
