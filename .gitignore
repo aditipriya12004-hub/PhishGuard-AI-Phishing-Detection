@@ -56,3 +56,4 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 data/.DS_Store
+data/.DS_Store
